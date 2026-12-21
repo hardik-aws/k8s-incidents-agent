@@ -7,7 +7,12 @@
     {
       "name": "k8s-investigator",
       "source": "./",
-      "description": "Investigate a failing Kubernetes pod with read-only kubectl and a deterministic rule engine, and get a ranked root-cause report."
+      "description": "Investigate a failing Kubernetes pod with read-only kubectl and a deterministic rule engine, and get a ranked root-cause report.",
+      "author": {
+        "name": "Hardik Shah"
+      },
+      "homepage": "https://github.com/hardik-aws/k8s-incidents-agent",
+      "category": "devops"
     }
   ],
   "description": "Kubernetes incident investigation tools"

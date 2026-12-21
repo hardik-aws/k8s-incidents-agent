@@ -8,5 +8,7 @@
   },
   "agents": [
     "./agents/k8s-investigator.md"
-  ]
+  ],
+  "homepage": "https://github.com/hardik-aws/k8s-incidents-agent",
+  "repository": "https://github.com/hardik-aws/k8s-incidents-agent"
 }
