@@ -1,0 +1,3 @@
+LAST SEEN   TYPE      REASON      OBJECT                                   MESSAGE
+1m          Warning   Unhealthy   pod/inventory-sync-7b6f4a-z2x5c          Liveness probe failed: HTTP probe failed with statuscode: 503
+30s         Warning   BackOff     pod/inventory-sync-7b6f4a-z2x5c          Back-off restarting failed container inventory-sync (CrashLoopBackOff)

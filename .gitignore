@@ -1,0 +1,82 @@
+# ---- Secrets and credentials (never commit) ----
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*-key.json
+credentials*.json
+service-account*.json
+kubeconfig
+*.kubeconfig
+.kube/
+# Audit and agent logs may contain cluster details
+*.audit.log
+audit.log
+
+# ---- Go ----
+bin/
+dist/
+*.exe
+*.exe~
+*.dll
+*.so
+*.dylib
+*.test
+*.out
+coverage.*
+go.work
+go.work.sum
+vendor/
+
+# ---- Python (eval scripts) ----
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+.pytest_cache/
+.ruff_cache/
+
+# ---- Terraform ----
+.terraform/
+*.tfstate
+*.tfstate.*
+*.tfplan
+crash.log
+crash.*.log
+override.tf
+override.tf.json
+*_override.tf
+*_override.tf.json
+# Keep .terraform.lock.hcl and vars/*.tfvars tracked; secrets go in *.secret.tfvars
+*.secret.tfvars
+
+# ---- Generated output ----
+# Incident reports are generated; keep the directory, not the files
+reports/*
+!reports/.gitkeep
+/artifacts/
+e2e/load_test/.results/
+deployment_metadata.json.lock
+
+# ---- Agent tooling ----
+.adk/
+/.google-agents-cli/
+/.agents-cli-original/
+.claude/settings.local.json
+.claude/worktrees/
+CLAUDE.local.md
+.Codex/settings.local.json
+
+# ---- Editors and OS ----
+.idea/
+.vscode/
+*.swp
+*.swo
+*~
+.DS_Store
+Thumbs.db
+
+# Reports written by tests or runs, at any depth
+**/reports/*
+!**/reports/.gitkeep

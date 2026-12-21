@@ -1,0 +1,5 @@
+2026-12-08T12:00:01Z Normal   Scheduled  3m   default-scheduler  Successfully assigned prod/checkout-6b5f8-abc12 to node-03
+2026-12-08T12:00:02Z Normal   Pulling    3m   kubelet            Pulling image "ghcr.io/acme/checkout:v9.9.9"
+2026-12-08T12:00:05Z Warning  Failed     2m   kubelet            Failed to pull image "ghcr.io/acme/checkout:v9.9.9": rpc error: code = NotFound desc = failed to pull and unpack image "ghcr.io/acme/checkout:v9.9.9": manifest unknown
+2026-12-08T12:00:05Z Warning  Failed     2m   kubelet            Error: ErrImagePull
+2026-12-08T12:00:18Z Warning  Failed     1m   kubelet            Error: ImagePullBackOff

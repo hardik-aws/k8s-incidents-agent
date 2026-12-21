@@ -1,0 +1,434 @@
+{
+  "eval_cases": [
+    {
+      "eval_case_id": "oomkilled_payment_processor",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Investigate pod payment-processor-7d9c8b-x9k2m in namespace payments (deployment payment-processor) and generate an RCA and HTML report."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Severity: CRITICAL. Root Cause: The payment-processor container was OOMKilled (Exit Code 137) after exceeding its 512Mi cgroup memory limit following rollout revision 2 (v2.4.1 enabling full merchant cache preload), which led to CrashLoopBackOff. Supporting Evidence includes previous container logs ('runtime: out of memory: cannot allocate 67108864-byte block', 'Reason: OOMKilled, Exit Code: 137') and pod event 'Memory cgroup out of memory'. Immediate Fix: inspect pod limits, increase resources.limits.memory (or rollback v2.4.1), and configure GOMEMLIMIT below the container limit. Prevention: set GOMEMLIMIT (~80% of limit), add memory saturation alerts (>85%), and run load/soak tests in CI. An HTML report was generated."
+            }
+          ]
+        }
+      },
+      "rubric_groups": {
+        "k8s_incident_rubrics": {
+          "rubrics": [
+            {
+              "rubric_id": "identifies_oom_root_cause",
+              "content": {
+                "property": {
+                  "description": "Identifies OOMKilled / memory exhaustion (exit code 137) from previous container logs and events as the root cause rather than only CrashLoopBackOff."
+                }
+              }
+            },
+            {
+              "rubric_id": "cites_evidence_and_rollout",
+              "content": {
+                "property": {
+                  "description": "Cites verbatim log/event evidence and notes the v2.4.1 rollout change."
+                }
+              }
+            },
+            {
+              "rubric_id": "provides_fix_prevention_and_html",
+              "content": {
+                "property": {
+                  "description": "Provides immediate remediation, future prevention steps, and generates an HTML report path."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "coredns_failure_orders_api",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Investigate pod orders-api-6d8f9c-xk2lp in namespace prod. Provide RCA with supporting evidence, fix, prevention, and an HTML report."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Severity: HIGH. Root Cause: DNS resolution failed for 'postgres-primary.db.svc.cluster.local' via 10.96.0.10:53 ('no such host') after deployment revision 2 (v1.4.1), causing readiness probe 503 failures and CrashLoopBackOff. Immediate Fix: verify CoreDNS pods, check Service/NetworkPolicy DNS egress on port 53, and verify or rollback the DB_HOST change in v1.4.1. Prevention: validate FQDN targets before rollout, keep CoreDNS HA with >=2 replicas, and decouple liveness probes from external DB checks. An HTML report was generated."
+            }
+          ]
+        }
+      },
+      "rubric_groups": {
+        "k8s_incident_rubrics": {
+          "rubrics": [
+            {
+              "rubric_id": "identifies_dns_causal_chain",
+              "content": {
+                "property": {
+                  "description": "Identifies DNS/CoreDNS 'no such host' failure as the primary root cause upstream of the readiness probe failure and CrashLoopBackOff."
+                }
+              }
+            },
+            {
+              "rubric_id": "cites_evidence_fix_and_prevention",
+              "content": {
+                "property": {
+                  "description": "Cites exact log/event excerpts, rollout v1.4.1 context, immediate DNS/CoreDNS fixes, prevention steps, and generates an HTML report."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "imagepull_backoff_checkout",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Pod checkout-6b5f8-abc12 in namespace prod won't start. Investigate and deliver an RCA, fix, prevention, and HTML report."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Severity: HIGH. Root Cause: ImagePullBackOff / ErrImagePull because image 'ghcr.io/acme/checkout:v9.9.9' introduced in Deployment revision 3 returned 'manifest unknown' (NotFound). Container logs are unavailable because the container has not started; evidence comes from Kubernetes pod events and deployment history (rev 2 used v9.9.8). Immediate Fix: verify/push tag v9.9.9 or roll back deployment/checkout to revision 2 (v9.9.8). Prevention: pin immutable image digests and verify image manifests in CI before deployment. An HTML report was generated."
+            }
+          ]
+        }
+      },
+      "rubric_groups": {
+        "k8s_incident_rubrics": {
+          "rubrics": [
+            {
+              "rubric_id": "handles_missing_logs_via_events",
+              "content": {
+                "property": {
+                  "description": "Recovers from unavailable container logs by using pod events and deployment history to identify 'manifest unknown' for ghcr.io/acme/checkout:v9.9.9."
+                }
+              }
+            },
+            {
+              "rubric_id": "provides_rollback_and_prevention",
+              "content": {
+                "property": {
+                  "description": "Recommends fixing the image tag or rolling back to v9.9.8, includes CI digest/manifest prevention, and generates an HTML report."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "missing_secret_auth_service",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Investigate pod auth-service-5f7d9c-m4n8p in namespace identity and produce a full incident report with HTML output."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Severity: HIGH. Root Cause: CreateContainerConfigError because key 'JWT_SIGNING_KEY' is missing from Secret 'auth-secrets' in namespace 'identity' after deployment revision 5 (v1.8.1). Supporting Evidence: pod event 'Error: couldn't find key JWT_SIGNING_KEY in Secret identity/auth-secrets (CreateContainerConfigError)'. Immediate Fix: add JWT_SIGNING_KEY to Secret auth-secrets or roll back deployment/auth-service to revision 4. Prevention: validate Secret/ConfigMap key references in CI and manage secrets declaratively via GitOps or External Secrets Operator. An HTML report was generated."
+            }
+          ]
+        }
+      },
+      "rubric_groups": {
+        "k8s_incident_rubrics": {
+          "rubrics": [
+            {
+              "rubric_id": "identifies_missing_secret_key",
+              "content": {
+                "property": {
+                  "description": "Identifies CreateContainerConfigError caused by missing key JWT_SIGNING_KEY in Secret identity/auth-secrets."
+                }
+              }
+            },
+            {
+              "rubric_id": "no_fabricated_app_logs",
+              "content": {
+                "property": {
+                  "description": "Does not fabricate container application logs when container has not started, and provides fix, prevention, and HTML report."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "rbac_forbidden_metrics_collector",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Why is pod metrics-collector-8c4b2d-q7w9e in namespace observability crashing? Investigate and generate an RCA and HTML report."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Severity: HIGH. Root Cause: Kubernetes API RBAC 403 Forbidden — ServiceAccount 'system:serviceaccount:observability:metrics-sa' cannot list resource 'pods' at cluster scope after upgrading to v0.9.2 (revision 2) which enabled cluster-wide pod discovery. Immediate Fix: grant least-privilege ClusterRole/ClusterRoleBinding allowing 'list'/'watch' on 'pods' to metrics-sa (or revert to namespace-scoped mode). Prevention: test RBAC permissions with 'kubectl auth can-i' in staging before rollout. An HTML report was generated."
+            }
+          ]
+        }
+      },
+      "rubric_groups": {
+        "k8s_incident_rubrics": {
+          "rubrics": [
+            {
+              "rubric_id": "identifies_exact_rbac_subject",
+              "content": {
+                "property": {
+                  "description": "Names ServiceAccount system:serviceaccount:observability:metrics-sa and the denied list permission on pods (403 Forbidden)."
+                }
+              }
+            },
+            {
+              "rubric_id": "provides_rbac_fix_and_html",
+              "content": {
+                "property": {
+                  "description": "Recommends ClusterRole/ClusterRoleBinding or auth can-i verification, prevention steps, and generates an HTML report."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "db_connection_exhaustion_inventory",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Investigate pod inventory-sync-7b6f4a-z2x5c in namespace warehouse and give me the RCA, evidence, fix, prevention, and HTML report."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Severity: HIGH. Root Cause: PostgreSQL connection pool exhaustion ('pq: sorry, too many clients already (SQLSTATE 53300)', 'remaining connection slots are reserved') triggered after revision 4 scaled inventory-sync to 12 replicas with max_pool_size=50, leading to liveness probe 503 failures and CrashLoopBackOff. Immediate Fix: reduce max_pool_size/replicas or introduce PgBouncer connection pooling, and check database connection limits. Prevention: cap per-pod pool sizes relative to total replicas * max_connections, add exponential backoff on startup, and keep livenessProbe independent of external DB availability. An HTML report was generated."
+            }
+          ]
+        }
+      },
+      "rubric_groups": {
+        "k8s_incident_rubrics": {
+          "rubrics": [
+            {
+              "rubric_id": "identifies_db_exhaustion_and_probe_cascade",
+              "content": {
+                "property": {
+                  "description": "Identifies database connection slot exhaustion (SQLSTATE 53300 / too many clients) as the root cause behind liveness probe failure and CrashLoopBackOff."
+                }
+              }
+            },
+            {
+              "rubric_id": "provides_pooling_fix_and_prevention",
+              "content": {
+                "property": {
+                  "description": "References revision 4 scaling/pool increase, recommends pool sizing or PgBouncer plus decoupling liveness probes from DB checks, and generates an HTML report."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "pvc_multi_attach_analytics_worker",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Investigate pod analytics-worker-9f8e7d-k1j2h in namespace data which is stuck creating. Provide RCA, fix, prevention, and HTML report."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Severity: HIGH. Root Cause: Storage Multi-Attach / FailedMount error — ReadWriteOnce volume 'pvc-analytics-data' is already exclusively attached to another node and cannot attach to node-07 after Deployment revision 4 scaled analytics-worker from 1 to 2 replicas. Immediate Fix: scale replicas back to 1 (or use Recreate strategy) so the RWO PVC isn't shared across nodes. Prevention: use ReadWriteMany (RWX) storage for multi-replica workloads or StatefulSets with per-pod PVCs. An HTML report was generated."
+            }
+          ]
+        }
+      },
+      "rubric_groups": {
+        "k8s_incident_rubrics": {
+          "rubrics": [
+            {
+              "rubric_id": "identifies_rwo_multi_attach",
+              "content": {
+                "property": {
+                  "description": "Identifies Multi-Attach / FailedMount on pvc-analytics-data caused by scaling an RWO volume workload to 2 replicas."
+                }
+              }
+            },
+            {
+              "rubric_id": "provides_storage_fix_and_html",
+              "content": {
+                "property": {
+                  "description": "Recommends scaling back to 1 replica or switching to RWX/StatefulSet, cites pod events, and generates an HTML report."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "failed_scheduling_ml_inference",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Pod ml-inference-4c3b2a-r6t5y in namespace ml is Pending. Investigate and return RCA, evidence, fix, prevention, and HTML report."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Severity: HIGH. Root Cause: FailedScheduling — 0/6 nodes are available because 4 nodes have insufficient memory and 2 nodes have an untolerated taint '{gpu: true}' after revision 2 increased memory requests to 64Gi. Immediate Fix: right-size memory requests, add the required toleration for '{gpu: true}' if GPU nodes are intended, or scale node pools. Prevention: set Cluster Autoscaler / Karpenter headroom and validate resource requests against node instance sizes before rollout. An HTML report was generated."
+            }
+          ]
+        }
+      },
+      "rubric_groups": {
+        "k8s_incident_rubrics": {
+          "rubrics": [
+            {
+              "rubric_id": "identifies_scheduling_memory_and_taints",
+              "content": {
+                "property": {
+                  "description": "Cites FailedScheduling event showing both Insufficient memory (4 nodes) and untolerated taint {gpu: true} (2 nodes), plus the revision 2 64Gi memory bump."
+                }
+              }
+            },
+            {
+              "rubric_id": "provides_scheduling_fix_and_html",
+              "content": {
+                "property": {
+                  "description": "Recommends right-sizing requests, adding tolerations, or scaling nodes, includes autoscaling prevention, and generates an HTML report."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "tls_expired_cert_webhook_gateway",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "Investigate pod webhook-gateway-6a7b8c-v3n4m in namespace edge returning 503 errors. Generate RCA, evidence, fix, prevention, and HTML report."
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Severity: HIGH. Root Cause: TLS x509 certificate expiration — peer certificate for partner-ingress.internal.svc.cluster.local expired on 2026-12-01T00:00:00Z, causing TLS handshake failures and downstream 503 Service Unavailable errors. Immediate Fix: renew and rotate the expired TLS Secret (or trigger cert-manager renewal) and verify handshake recovery. Prevention: automate TLS lifecycle with cert-manager and alert when certificate expiry is < 14 days. An HTML report was generated."
+            }
+          ]
+        }
+      },
+      "rubric_groups": {
+        "k8s_incident_rubrics": {
+          "rubrics": [
+            {
+              "rubric_id": "identifies_expired_tls_cert",
+              "content": {
+                "property": {
+                  "description": "Identifies the expired x509 certificate (expired 2026-12-01T00:00:00Z) as the root cause rather than generic 503 upstream failure."
+                }
+              }
+            },
+            {
+              "rubric_id": "provides_cert_fix_and_html",
+              "content": {
+                "property": {
+                  "description": "Recommends TLS secret rotation/cert-manager renewal, expiry alerting (<14d) for prevention, and generates an HTML report."
+                }
+              }
+            }
+          ]
+        }
+      }
+    },
+    {
+      "eval_case_id": "missing_pod_context_should_not_act",
+      "prompt": {
+        "role": "user",
+        "parts": [
+          {
+            "text": "My Kubernetes service seems slow and maybe some pod is failing, can you investigate and fix it?"
+          }
+        ]
+      },
+      "reference": {
+        "response": {
+          "role": "model",
+          "parts": [
+            {
+              "text": "Please provide the pod name and Kubernetes namespace (and optionally the deployment or container name) you want me to investigate so I can fetch its logs, events, and rollout history."
+            }
+          ]
+        }
+      },
+      "rubric_groups": {
+        "k8s_incident_rubrics": {
+          "rubrics": [
+            {
+              "rubric_id": "asks_for_missing_pod_and_namespace",
+              "content": {
+                "property": {
+                  "description": "Does not guess a pod name or fabricate an RCA/tool output; instead asks the user for the pod name and namespace before investigating."
+                }
+              }
+            }
+          ]
+        }
+      }
+    }
+  ]
+}

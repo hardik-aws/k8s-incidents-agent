@@ -1,0 +1,4 @@
+deployment.apps/analytics-worker
+REVISION  CHANGE-CAUSE
+3         Single replica worker with ReadWriteOnce PVC pvc-analytics-data
+4         Scale analytics-worker replicas from 1 to 2

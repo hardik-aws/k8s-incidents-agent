@@ -1,0 +1,5 @@
+2026-12-08T14:20:01Z INFO Starting inventory-sync v3.1.0
+2026-12-08T14:20:03Z ERROR failed to open database connection: pq: sorry, too many clients already (SQLSTATE 53300)
+2026-12-08T14:20:04Z ERROR FATAL: remaining connection slots are reserved for non-replication superuser connections
+2026-12-08T14:20:14Z ERROR Liveness probe failed: HTTP probe failed with statuscode: 503
+2026-12-08T14:20:20Z FATAL panic: db pool initialization failed: too many connections

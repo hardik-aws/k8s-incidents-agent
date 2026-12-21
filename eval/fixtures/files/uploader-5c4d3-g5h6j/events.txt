@@ -1,0 +1,2 @@
+LAST SEEN   TYPE      REASON   OBJECT   MESSAGE
+1m   Warning   BackOff   pod/uploader-5c4d3-g5h6j   Back-off restarting failed container

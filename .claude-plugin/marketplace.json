@@ -1,0 +1,14 @@
+{
+  "name": "k8s-incidents",
+  "owner": {
+    "name": "Hardik Shah"
+  },
+  "plugins": [
+    {
+      "name": "k8s-investigator",
+      "source": "./",
+      "description": "Investigate a failing Kubernetes pod with read-only kubectl and a deterministic rule engine, and get a ranked root-cause report."
+    }
+  ],
+  "description": "Kubernetes incident investigation tools"
+}

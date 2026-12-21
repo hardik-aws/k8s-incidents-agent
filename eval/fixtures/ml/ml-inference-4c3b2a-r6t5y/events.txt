@@ -1,0 +1,2 @@
+LAST SEEN   TYPE      REASON            OBJECT                              MESSAGE
+5m          Warning   FailedScheduling  pod/ml-inference-4c3b2a-r6t5y       0/6 nodes are available: 4 Insufficient memory, 2 node(s) had untolerated taint {gpu: true}. preemption: 0/6 nodes are available: 6 Preemption is not helpful for scheduling.

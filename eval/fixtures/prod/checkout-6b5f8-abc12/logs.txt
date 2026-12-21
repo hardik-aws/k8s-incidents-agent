@@ -1,0 +1,1 @@
+ERROR_STDERR: Error from server (BadRequest): container "checkout" in pod "checkout-6b5f8-abc12" is waiting to start: ImagePullBackOff

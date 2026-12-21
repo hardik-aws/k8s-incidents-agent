@@ -1,0 +1,3 @@
+deployment.apps/cart-svc
+REVISION  CHANGE-CAUSE
+1         Cart svc v5.1.0 (memory limit 2Gi)

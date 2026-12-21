@@ -1,0 +1,12 @@
+{
+  "name": "k8s-investigator",
+  "version": "0.1.0",
+  "description": "Investigate a failing Kubernetes pod with read-only kubectl and a rule engine. Adds the investigate-pod skill.",
+  "skills": "./skills",
+  "author": {
+    "name": "Hardik Shah"
+  },
+  "agents": [
+    "./agents/k8s-investigator.md"
+  ]
+}

@@ -1,0 +1,36 @@
+# One image for every AWS target (ECS, EKS, AgentCore). Build and push:
+#   docker buildx build --platform linux/arm64 -f Dockerfile.aws -t <ecr-uri>:<tag> --push .
+# Use linux/amd64 (or both) for ECS/EKS on x86. AgentCore Runtime needs linux/arm64.
+#
+# Final image is distroless (no shell, no package manager, non-root) and pinned by digest.
+# Refresh the pin: curl -sI -H 'Accept: application/vnd.oci.image.index.v1+json' \
+#   https://gcr.io/v2/distroless/static-debian13/manifests/nonroot | grep -i docker-content-digest
+
+FROM --platform=$BUILDPLATFORM golang:1.27-alpine AS builder
+ARG TARGETARCH
+WORKDIR /app
+COPY go.mod go.sum* ./
+RUN go mod download || (sleep 10 && go mod download)
+COPY *.go ./
+COPY app/ ./app/
+COPY internal/ ./internal/
+COPY sessions/ ./sessions/
+RUN CGO_ENABLED=0 GOOS=linux GOARCH=$TARGETARCH go build -trimpath -ldflags="-s -w" -o /agent .
+
+# kubectl: every investigation tool shells out to it. The published checksum is verified.
+# kubectl may differ from your cluster by one minor version at most, so set KUBECTL_VERSION to match.
+FROM --platform=$BUILDPLATFORM alpine:3.25 AS kubectl
+ARG TARGETARCH
+ARG KUBECTL_VERSION=v1.38.0
+RUN wget -q -O /kubectl "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/${TARGETARCH}/kubectl" \
+ && wget -q -O /kubectl.sha256 "https://dl.k8s.io/release/${KUBECTL_VERSION}/bin/linux/${TARGETARCH}/kubectl.sha256" \
+ && echo "$(cat /kubectl.sha256)  /kubectl" | sha256sum -c - && chmod 0755 /kubectl
+
+FROM gcr.io/distroless/static-debian13:nonroot@sha256:8ce6dd87e9823c5b48dcfb2c8604714ccb351ce59607327bcc4957448da279b5
+COPY --from=builder /agent /agent
+COPY --from=kubectl /kubectl /usr/local/bin/kubectl
+EXPOSE 8000 8080
+# AWS login, the Gemini secret and the kubeconfig are handled inside /agent (aws_bootstrap.go),
+# so no shell or AWS CLI is needed. The default command is AgentCore mode; ECS and EKS override it.
+ENTRYPOINT ["/agent"]
+CMD ["agentcore"]

@@ -1,0 +1,3 @@
+deployment.apps/etl-init
+REVISION  CHANGE-CAUSE
+1         ETL v1.1.0 with init container wait-for-db

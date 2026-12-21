@@ -1,0 +1,1 @@
+ERROR_STDERR: Error from server (BadRequest): container "etl" in pod "etl-init-6b7c8-k3l4m" is waiting to start: PodInitializing

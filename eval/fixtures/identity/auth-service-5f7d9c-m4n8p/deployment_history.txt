@@ -1,0 +1,4 @@
+deployment.apps/auth-service
+REVISION  CHANGE-CAUSE
+4         Deploy v1.8.0 (HMAC-SHA256 auth)
+5         Deploy v1.8.1 requiring JWT_SIGNING_KEY from auth-secrets

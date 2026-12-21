@@ -1,0 +1,3 @@
+deployment.apps/ledger-worker
+REVISION  CHANGE-CAUSE
+1         Ledger v1.9.4 batch posting

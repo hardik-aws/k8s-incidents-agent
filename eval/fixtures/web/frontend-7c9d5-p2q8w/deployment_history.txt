@@ -1,0 +1,3 @@
+deployment.apps/frontend
+REVISION  CHANGE-CAUSE
+1         Add product cache warmup on boot

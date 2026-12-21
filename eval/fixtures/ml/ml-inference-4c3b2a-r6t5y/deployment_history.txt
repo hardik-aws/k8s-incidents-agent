@@ -1,0 +1,4 @@
+deployment.apps/ml-inference
+REVISION  CHANGE-CAUSE
+1         Deploy small model v1.0.0 (8Gi memory request)
+2         Upgrade to large model v2.0.0 (64Gi memory request)

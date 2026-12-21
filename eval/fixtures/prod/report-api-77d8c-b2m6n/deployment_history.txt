@@ -1,0 +1,3 @@
+deployment.apps/report-api
+REVISION  CHANGE-CAUSE
+1         Report API v1.4.2

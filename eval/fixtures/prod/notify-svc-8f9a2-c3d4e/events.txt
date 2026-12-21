@@ -1,0 +1,3 @@
+LAST SEEN   TYPE      REASON   OBJECT   MESSAGE
+1m   Warning   Failed   pod/notify-svc-8f9a2-c3d4e   Error: configmap "notify-config" not found
+1m   Warning   FailedMount   pod/notify-svc-8f9a2-c3d4e   MountVolume.SetUp failed for volume "config" : configmap "notify-config" not found

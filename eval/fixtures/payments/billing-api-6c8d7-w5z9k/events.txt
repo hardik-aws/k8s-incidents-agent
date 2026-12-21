@@ -1,0 +1,4 @@
+LAST SEEN   TYPE      REASON   OBJECT   MESSAGE
+6m   Warning   Unhealthy   pod/billing-api-6c8d7-w5z9k   Readiness probe failed: connection refused
+5m   Warning   BackOff     pod/billing-api-6c8d7-w5z9k   Back-off restarting failed container billing in pod billing-api-6c8d7-w5z9k
+5m   Normal    Killing     pod/billing-api-6c8d7-w5z9k   Container billing exceeded its memory limit: OOMKilled (exit code 137)

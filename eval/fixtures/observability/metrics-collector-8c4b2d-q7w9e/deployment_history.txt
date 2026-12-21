@@ -1,0 +1,4 @@
+deployment.apps/metrics-collector
+REVISION  CHANGE-CAUSE
+1         Deploy metrics-collector v0.9.1 (namespace-scoped Role)
+2         Upgrade to v0.9.2 enabling cluster-wide pod discovery

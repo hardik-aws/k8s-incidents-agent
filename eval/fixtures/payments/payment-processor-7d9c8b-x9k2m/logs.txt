@@ -1,0 +1,2 @@
+2026-12-08T10:03:01Z INFO Starting payment-processor service version=v2.4.1
+2026-12-08T10:03:02Z INFO Warming merchant ledger cache

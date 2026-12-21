@@ -1,0 +1,7 @@
+.git/
+reports/
+artifacts/
+.google-agents-cli/
+bin/
+*.test
+e2e/load_test/.results/

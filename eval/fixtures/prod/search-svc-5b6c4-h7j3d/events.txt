@@ -1,0 +1,2 @@
+LAST SEEN   TYPE      REASON   OBJECT   MESSAGE
+3m   Warning   BackOff   pod/search-svc-5b6c4-h7j3d   Back-off restarting failed container

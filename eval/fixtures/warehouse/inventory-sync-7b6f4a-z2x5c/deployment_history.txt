@@ -1,0 +1,4 @@
+deployment.apps/inventory-sync
+REVISION  CHANGE-CAUSE
+3         Deploy v3.0.4 with max_pool_size=10
+4         Scale to 12 replicas and raise max_pool_size=50 in v3.1.0

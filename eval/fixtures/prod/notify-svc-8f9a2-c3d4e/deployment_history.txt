@@ -1,0 +1,3 @@
+deployment.apps/notify-svc
+REVISION  CHANGE-CAUSE
+1         Notify svc v0.9.0

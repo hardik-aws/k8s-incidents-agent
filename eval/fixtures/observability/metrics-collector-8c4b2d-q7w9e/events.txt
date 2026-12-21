@@ -1,0 +1,2 @@
+LAST SEEN   TYPE      REASON      OBJECT                                      MESSAGE
+1m          Warning   BackOff     pod/metrics-collector-8c4b2d-q7w9e          Back-off restarting failed container metrics-collector (CrashLoopBackOff)

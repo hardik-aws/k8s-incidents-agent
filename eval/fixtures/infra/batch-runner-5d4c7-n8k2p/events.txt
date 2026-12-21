@@ -1,0 +1,3 @@
+LAST SEEN   TYPE      REASON   OBJECT   MESSAGE
+8m   Warning   NodeNotReady   pod/batch-runner-5d4c7-n8k2p   Node ip-10-0-4-17.ec2.internal status is now: NodeNotReady
+7m   Warning   NodeNotReady   node/ip-10-0-4-17   Kubelet stopped posting node status.

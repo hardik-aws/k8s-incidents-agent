@@ -1,0 +1,3 @@
+LAST SEEN   TYPE      REASON      OBJECT                                MESSAGE
+2m          Normal    Scheduled   pod/auth-service-5f7d9c-m4n8p           Successfully assigned identity/auth-service-5f7d9c-m4n8p to node-02
+1m          Warning   Failed      pod/auth-service-5f7d9c-m4n8p           Error: couldn't find key JWT_SIGNING_KEY in Secret identity/auth-secrets (CreateContainerConfigError)

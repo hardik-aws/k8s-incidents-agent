@@ -1,0 +1,3 @@
+NAME              REVISION   OWNER      IMAGES                           CREATED
+checkout-4a3b2    2          checkout   ghcr.io/acme/checkout:v9.9.8     2026-12-06T12:00:00Z
+checkout-6b5f8    3          checkout   ghcr.io/acme/checkout:v9.9.9     2026-12-08T12:00:00Z

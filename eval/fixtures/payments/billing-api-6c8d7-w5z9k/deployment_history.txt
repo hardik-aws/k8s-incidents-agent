@@ -1,0 +1,3 @@
+deployment.apps/billing-api
+REVISION  CHANGE-CAUSE
+1         Invoice export v4.0.1 (limit 256Mi)

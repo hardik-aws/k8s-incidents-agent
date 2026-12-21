@@ -1,0 +1,3 @@
+deployment.apps/uploader
+REVISION  CHANGE-CAUSE
+1         Harden pod: readOnlyRootFilesystem=true

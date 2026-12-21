@@ -1,0 +1,2 @@
+LAST SEEN   TYPE      REASON   OBJECT   MESSAGE
+12m   Warning   FailedCreate   replicaset/cart-svc-7a8b9   Error creating: pods "cart-svc-7a8b9-x" is forbidden: exceeded quota: compute-quota, requested: limits.memory=2Gi, used: limits.memory=15Gi, limited: limits.memory=16Gi

@@ -1,0 +1,3 @@
+LAST SEEN   TYPE      REASON   OBJECT   MESSAGE
+10m   Warning   Evicted   pod/spool-writer-6d5e8-r9s1t   The node was low on resource: ephemeral-storage. Threshold quantity: 10%, available: 4%. Container spool was using 38Gi, request is 0.
+10m   Warning   FailedScheduling   pod/spool-writer-6d5e8-r9s1t   node(s) had condition: DiskPressure

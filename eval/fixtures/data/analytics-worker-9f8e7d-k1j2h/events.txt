@@ -1,0 +1,4 @@
+LAST SEEN   TYPE      REASON              OBJECT                                 MESSAGE
+4m          Normal    Scheduled           pod/analytics-worker-9f8e7d-k1j2h        Successfully assigned data/analytics-worker-9f8e7d-k1j2h to node-07
+3m          Warning   FailedAttachVolume  pod/analytics-worker-9f8e7d-k1j2h        Multi-Attach error for volume "pvc-analytics-data" Volume is already exclusively attached to one node and can't be attached to another
+2m          Warning   FailedMount         pod/analytics-worker-9f8e7d-k1j2h        Unable to attach or mount volumes: unmounted volumes=[analytics-storage], unattached volumes=[analytics-storage]: timed out waiting for the condition

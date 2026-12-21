@@ -1,0 +1,5 @@
+LAST SEEN   TYPE      REASON      OBJECT                     MESSAGE
+3m          Normal    Scheduled   pod/checkout-6b5f8-abc12   Successfully assigned prod/checkout-6b5f8-abc12 to node-03
+2m          Warning   Failed      pod/checkout-6b5f8-abc12   Failed to pull image "ghcr.io/acme/checkout:v9.9.9": rpc error: code = NotFound desc = failed to pull and unpack image "ghcr.io/acme/checkout:v9.9.9": manifest unknown
+2m          Warning   Failed      pod/checkout-6b5f8-abc12   Error: ErrImagePull
+1m          Warning   BackOff     pod/checkout-6b5f8-abc12   Back-off pulling image "ghcr.io/acme/checkout:v9.9.9" (ImagePullBackOff)

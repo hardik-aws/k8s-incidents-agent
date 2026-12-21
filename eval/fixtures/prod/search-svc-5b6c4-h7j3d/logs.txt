@@ -1,0 +1,3 @@
+2026-12-18T11:20:05Z ERROR query failed: dial tcp: lookup elasticsearch.search.svc.cluster.local on 10.96.0.10:53: no such host
+2026-12-18T11:20:06Z ERROR query failed: dial tcp: lookup elasticsearch.search.svc.cluster.local on 10.96.0.10:53: no such host
+2026-12-18T11:20:06Z FATAL cannot reach search backend, exiting

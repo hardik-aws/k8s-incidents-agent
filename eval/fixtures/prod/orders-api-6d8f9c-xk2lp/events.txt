@@ -1,0 +1,3 @@
+LAST SEEN   TYPE      REASON      OBJECT                        MESSAGE
+2m          Warning   Unhealthy   pod/orders-api-6d8f9c-xk2lp   Readiness probe failed: HTTP probe failed with statuscode: 503
+1m          Warning   BackOff     pod/orders-api-6d8f9c-xk2lp   Back-off restarting failed container orders-api (CrashLoopBackOff)

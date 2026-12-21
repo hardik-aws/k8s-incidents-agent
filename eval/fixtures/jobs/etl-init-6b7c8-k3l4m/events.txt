@@ -1,0 +1,3 @@
+LAST SEEN   TYPE      REASON   OBJECT   MESSAGE
+3m   Warning   BackOff   pod/etl-init-6b7c8-k3l4m   Back-off restarting failed container wait-for-db in pod etl-init-6b7c8-k3l4m
+3m   Normal   Pulled   pod/etl-init-6b7c8-k3l4m   Init container wait-for-db exited with code 1: nc: bad address db-primary.jobs

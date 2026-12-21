@@ -1,0 +1,3 @@
+2026-12-08T16:40:01Z INFO Starting webhook-gateway v2.1.3
+2026-12-08T16:40:04Z ERROR failed webhook delivery to https://partner-ingress.internal.svc.cluster.local/events: tls: failed to verify certificate: x509: certificate has expired or is not yet valid: current time 2026-12-08T16:40:04Z is after 2026-12-01T00:00:00Z
+2026-12-08T16:40:09Z ERROR upstream dispatch failed: 503 Service Unavailable after TLS handshake failure

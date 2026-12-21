@@ -1,0 +1,4 @@
+2026-12-08T10:01:12Z INFO Starting payment-processor service version=v2.4.1
+2026-12-08T10:02:45Z WARN Heap usage reached 92% of cgroup memory limit (512Mi)
+2026-12-08T10:02:49Z FATAL runtime: out of memory: cannot allocate 67108864-byte block
+2026-12-08T10:02:50Z ERROR State: Terminated, Reason: OOMKilled, Exit Code: 137

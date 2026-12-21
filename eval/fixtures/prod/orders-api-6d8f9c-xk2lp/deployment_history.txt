@@ -1,0 +1,4 @@
+deployment.apps/orders-api
+REVISION  CHANGE-CAUSE
+1         Initial production rollout v1.4.0
+2         Update DB_HOST to postgres-primary.db.svc.cluster.local (v1.4.1)

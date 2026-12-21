@@ -1,0 +1,4 @@
+deployment.apps/payment-processor
+REVISION  CHANGE-CAUSE
+1         Deploy v2.4.0 with 512Mi memory limit
+2         Deploy v2.4.1 enabling full merchant cache preload

@@ -1,0 +1,2 @@
+2026-12-18T13:00:01Z INFO starting uploader
+2026-12-18T13:00:01Z FATAL cannot write /var/data/tmp: open /var/data/tmp/lock: read-only file system

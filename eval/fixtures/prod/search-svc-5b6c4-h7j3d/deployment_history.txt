@@ -1,0 +1,3 @@
+deployment.apps/search-svc
+REVISION  CHANGE-CAUSE
+1         Search svc v2.7.0

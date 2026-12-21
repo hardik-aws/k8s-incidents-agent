@@ -1,0 +1,4 @@
+LAST SEEN   TYPE      REASON   OBJECT   MESSAGE
+4m   Warning   Unhealthy   pod/frontend-7c9d5-p2q8w   Liveness probe failed: Get "http://10.2.3.4:8080/healthz": context deadline exceeded
+3m   Warning   Unhealthy   pod/frontend-7c9d5-p2q8w   Readiness probe failed: HTTP probe failed with statuscode: 503
+3m   Normal    Killing     pod/frontend-7c9d5-p2q8w   Container web failed liveness probe, will be restarted

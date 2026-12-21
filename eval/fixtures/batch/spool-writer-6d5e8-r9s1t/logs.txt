@@ -1,0 +1,1 @@
+ERROR_STDERR: Error from server (BadRequest): container "spool" in pod "spool-writer-6d5e8-r9s1t" is not available

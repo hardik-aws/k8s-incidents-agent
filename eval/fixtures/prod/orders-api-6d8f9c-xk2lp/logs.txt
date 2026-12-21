@@ -1,0 +1,4 @@
+{"ts":"2026-12-08T11:10:01Z","level":"info","msg":"starting orders-api","version":"v1.4.1","port":8080}
+{"ts":"2026-12-08T11:10:03Z","level":"error","msg":"database connection failed","err":"dial tcp: lookup postgres-primary.db.svc.cluster.local on 10.96.0.10:53: no such host"}
+{"ts":"2026-12-08T11:10:06Z","level":"error","msg":"Readiness probe failed: HTTP probe failed with statuscode: 503"}
+{"ts":"2026-12-08T11:10:12Z","level":"fatal","msg":"panic: unable to initialize database pool after 3 retries"}

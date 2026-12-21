@@ -1,0 +1,1 @@
+ERROR_STDERR: Error from server (BadRequest): previous terminated container "checkout" in pod "checkout-6b5f8-abc12" not found
