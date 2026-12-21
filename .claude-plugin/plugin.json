@@ -1,6 +1,6 @@
 {
   "name": "k8s-investigator",
-  "version": "0.1.1",
+  "version": "0.1.2",
   "description": "Investigate a failing Kubernetes pod with read-only kubectl and a rule engine. Adds the investigate-pod skill.",
   "skills": "./skills",
   "author": {
